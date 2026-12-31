@@ -34,6 +34,19 @@ interface ApplicationLog {
 
 const INITIAL_LOGS: ApplicationLog[] = [];
 
+const LEVEL_BADGE_STYLES: Record<ApplicationLog['level'], string> = {
+  INFO: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+  WARNING: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+  ERROR: 'bg-rose-500/15 text-rose-700 dark:text-rose-400',
+  DEBUG: 'bg-slate-500/15 text-slate-700 dark:text-slate-300',
+};
+
+const getLogLevelBadge = (level: ApplicationLog['level']) => (
+  <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold ${LEVEL_BADGE_STYLES[level]}`}>
+    {level}
+  </span>
+);
+
 export default function LogsPage() {
   const [logs, setLogs] = useState<ApplicationLog[]>(INITIAL_LOGS);
   const [selectedLogId, setSelectedLogId] = useState<string | null>('log-001');

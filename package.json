@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "devsync-desktop",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -18,37 +18,31 @@
     "build:windows": "npm run build && electron-builder --config electron-builder.windows.json --win nsis --x64 && node scripts/copy-installer.cjs windows DevSync-Setup.exe",
     "build:macos": "npm run build && electron-builder --config electron-builder.macos.json --mac dmg && node scripts/copy-installer.cjs macos DevSync.dmg",
     "build:macos:arm64": "npm run build && electron-builder --config electron-builder.macos.json --mac dmg --arm64 && node scripts/copy-installer.cjs macos DevSync.dmg",
-    "build:macos:x64": "npm run build && electron-builder --config electron-builder.macos.json --mac dmg --x64 && node scripts/copy-installer.cjs macos DevSync.dmg"
+    "build:macos:x64": "npm run build && electron-builder --config electron-builder.macos.json --mac dmg --x64 && node scripts/copy-installer.cjs macos DevSync.dmg",
+    "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@tailwindcss/vite": "^4.1.14",
-    "@vitejs/plugin-react": "^5.0.4",
     "axios": "^1.18.1",
     "better-sqlite3": "^12.11.1",
     "chokidar": "^5.0.0",
     "dotenv": "^17.4.2",
-    "express": "^4.21.2",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "node-cron": "^4.5.0",
     "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^6.2.3"
+    "react-dom": "^19.0.1"
   },
   "devDependencies": {
-    "@types/express": "^4.17.21",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.14.0",
-    "@types/node-cron": "^3.0.11",
-    "autoprefixer": "^10.4.21",
+    "@vitejs/plugin-react": "^5.2.0",
     "concurrently": "^10.0.3",
     "electron": "^42.4.1",
     "electron-builder": "^26.15.3",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.1.14",
-    "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "vite": "^6.4.6"
   },
   "build": {
     "appId": "com.devsync.app",
